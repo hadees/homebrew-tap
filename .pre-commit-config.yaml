@@ -68,10 +68,10 @@ repos:
         # a verbatim copy of the git-conventions checker; re-copied, not edited
         exclude: ^\.githooks/check-subject\.sh$
 
-  - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.23.2
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.3.11
     hooks:
-      - id: markdownlint-cli2
+      - id: rumdl-check
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
