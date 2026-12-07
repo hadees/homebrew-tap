@@ -1,0 +1,13 @@
+# .rumdl.toml: every rumdl rule on, minus the ones that fight how these docs
+# are written: prose is not hard-wrapped (MD013), and CLAUDE.md-style docs often
+# open with a paragraph rather than an H1 (MD041). README banners use
+# <picture>/<details> (MD033 allow-list). Record logs reuse dated H2s (MD024
+# siblings-only). Converted from the former .markdownlint-cli2.jsonc.
+[global]
+disable = ["MD041", "MD013"]
+
+[MD024]
+siblings-only = true
+
+[MD033]
+allowed-elements = ["div", "br", "details", "summary", "picture", "source", "img", "sub", "sup", "kbd"]

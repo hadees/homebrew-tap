@@ -56,7 +56,7 @@ reports these two, and both are deliberate:
 
 `uvx prek install` once, then `uvx prek run --all-files`. Hooks: shellcheck,
 shfmt (reads `.editorconfig`), actionlint, zizmor, `brew style` on casks,
-markdownlint, typos, gitleaks, editorconfig-checker.
+rumdl, typos, gitleaks, editorconfig-checker.
 
 ## CI
 
