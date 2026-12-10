@@ -69,7 +69,7 @@ repos:
         exclude: ^\.githooks/check-subject\.sh$
 
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.11
+    rev: v0.4.1
     hooks:
       - id: rumdl-check
 

@@ -1,13 +1,42 @@
-# .rumdl.toml: every rumdl rule on, minus the ones that fight how these docs
-# are written: prose is not hard-wrapped (MD013), and CLAUDE.md-style docs often
-# open with a paragraph rather than an H1 (MD041). README banners use
-# <picture>/<details> (MD033 allow-list). Record logs reuse dated H2s (MD024
-# siblings-only). Converted from the former .markdownlint-cli2.jsonc.
-[global]
-disable = ["MD041", "MD013"]
+# .rumdl.toml — Markdown lint for ICA repos (rumdl, https://rumdl.dev).
+# Every rule rumdl turns on by default, plus MD060, minus the two that fight
+# how ICA docs are written: prose is not hard-wrapped (MD013), and CLAUDE.md-
+# style docs often open with a paragraph rather than an H1 (MD041).
+# The per-rule settings below restore markdownlint's defaults where rumdl's
+# are looser, so nothing the old markdownlint-cli2 config checked is dropped.
 
+[global]
+disable = ["MD013", "MD041"]
+extend-enable = ["MD060"]
+exclude = ["CHANGELOG.md", "node_modules", ".venv", "target"]
+
+# Hard tabs are flagged inside code blocks too (rumdl's default skips them).
+[MD010]
+code-blocks = true
+
+# Record logs reuse dated H2s: only sibling headings must differ.
 [MD024]
 siblings-only = true
 
+# Spaces after a blockquote marker are flagged inside list items too.
+[MD027]
+list-items = true
+
+# README banners use <picture>/<details>; these elements are allowed.
 [MD033]
-allowed-elements = ["div", "br", "details", "summary", "picture", "source", "img", "sub", "sup", "kbd"]
+allowed-elements = [
+  "div",
+  "br",
+  "details",
+  "summary",
+  "picture",
+  "source",
+  "img",
+  "sub",
+  "sup",
+  "kbd"
+]
+
+# Link fragments must match the heading's case exactly.
+[MD051]
+ignore-case = false
